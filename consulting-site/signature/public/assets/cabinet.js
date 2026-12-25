@@ -1,11 +1,6 @@
 (()=>{
   const all = q => Array.from(document.querySelectorAll(q));
   const one = q => document.querySelector(q);
-  const periods=all('[data-period]');
-  periods.forEach((b,i)=>b.addEventListener('click',()=>periods.forEach((n,j)=>{
-    n.setAttribute('aria-pressed',String(i===j));
-    document.getElementById(n.getAttribute('aria-controls')).hidden=i!==j;
-  })));
   one('[data-print]')?.addEventListener('click',()=>window.print());
   function findProfile(){
     const row=document.getElementById(location.hash.slice(1));

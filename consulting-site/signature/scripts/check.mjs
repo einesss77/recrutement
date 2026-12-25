@@ -11,6 +11,14 @@ for(const page of pages){
  if(route.startsWith('/gestion-realisations/'))continue;
  const html=await readFile(page,'utf8');
  assert.doesNotMatch(route,/\/realisations\//,route);
+ if(/^\/(?:en\/)?index\.html$/.test(route)){
+  const sections=[...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(sections.slice(0,3),['outsourcing','suivi','accompagnements'],route);
+  const report=html.match(/<article class="cb-report"[^>]*>(.*?)<\/article>/s)?.[1]||'';
+  assert.equal((report.match(/class="cb-note"/g)||[]).length,3,route);
+  assert.doesNotMatch(report,/data-period|data-moment|\s+hidden[ >]/);
+  assert.ok(report.includes(route.startsWith('/en/')?'Online booking':'Réservation en ligne'),route);
+ }
  assert.doesNotMatch(html,/\/realisations\/|product[- ]designer|architecte[- ]cloud|cloud architect|product[- ]owner|developpeur-back-end|back-end developer|développeur back-end|exemple fictif|fictional example/i,route);
  if(/^\/(?:en\/)?(?:profils-et-squads\/)?index\.html$/.test(route)){
   const entries=[...html.matchAll(route.includes('/profils-et-squads/')

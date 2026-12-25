@@ -79,7 +79,7 @@ function paths(){
    <h2>${t('Quel renfort','What support')} <em>${t('vous faut-il ?','do you need?')}</em></h2>
    ${rows.map(([,name,copy,,button,url],i)=>`<details data-case="${i}" name="engagement" ${i?'':'open'}>
     <summary><small>0${i+1}</small><strong>${name}</strong>${g.plus}</summary>
-    <div class="mv-details"><p>${copy}</p>${link(url,button,'text',url.startsWith('#')?'down':'angle')}</div>
+    <div class="mv-details"><p>${copy}</p>${link(url,button,'text',url.startsWith('#')?null:'angle')}</div>
    </details>`).join('')}
   </div>
  </div></section>`;
@@ -97,7 +97,7 @@ function glyph(kind){
 }
 function specialties(){
  return `<section class="cb-section cb-roles" id="outsourcing"><div class="cb-bound">
-  <div class="roles-heading" data-kh-reveal><div>${cap(t('Exemples de missions','Sample assignments'))}
+  <div class="roles-heading" data-kh-reveal><div>${cap(t('Nos trois profils','Our three roles'))}
    <h2>${t('Qui rejoint','Who joins')} <em>${t('votre équipe ?','your team?')}</em></h2></div>
    ${link('/profils-et-squads/#outsourcing',t('Comment nous les sélectionnons','How we assess candidates'),'text','right')}
   </div>
@@ -115,52 +115,32 @@ function specialties(){
   }).join('')}</div>
  </div></section>`
 }
-function report(){
- const phases=[
-  [t('Démarrage','Kickoff'),t('Objectif de la semaine','This week’s goal'),
-   [t('Votre besoin','Your goal'),t('Permettre au support d’exporter les commandes payées sans retraiter le fichier à la main.','Let support export paid orders without manually editing the file.')],
-   [t('Travail du développeur','Developer’s task'),t('Reprendre les filtres de l’écran dans le fichier CSV et préparer trois commandes de test.','Apply the on-screen filters to the CSV file and prepare three sample orders.')],
-   [t('Avec votre référent','With your B&M lead'),t('Vous désignez une personne du support pour tester le fichier vendredi. Le référent vérifie avec elle les résultats attendus.','You choose a support agent to test the file on Friday. Your lead reviews the expected results with them.')]],
-  [t('Suivi','Progress'),t('Le point du vendredi','Friday’s review'),
-   [t('Livré et testé','Delivered and tested'),t('Le fichier reprend les commandes payées et exclut les annulations. Le support a vérifié les deux cas.','The file includes paid orders and excludes cancellations. Support checked both cases.')],
-   [t('Point à clarifier','Open question'),t('Pour une commande de 80 € remboursée à hauteur de 20 €, le fichier affiche encore 80 €.','An €80 order still shows €80 in the file after a €20 refund.')],
-   [t('Proposition du référent B&M','Your B&M lead recommends'),t('Afficher le montant net de 60 €. Si vous validez la règle, le développeur corrige le calcul et le support refait le test lundi.','Show the net amount of €60. If you approve the rule, the developer will update the calculation and support will retest on Monday.')]],
-  [t('Passation','Handover'),t('La reprise par votre équipe','Handing over to your team'),
-   [t('Règle validée','Agreed rule'),t('Le support confirme que la commande annulée est absente et que la commande partiellement remboursée affiche bien 60 €.','Support confirmed that the cancelled order is excluded and the partially refunded order now shows €60.')],
-   [t('Éléments transmis','What you receive'),t('Le développeur laisse dans votre dépôt le code, les tests et la règle de calcul retenue.','The developer leaves the code, tests and agreed calculation in your repository.')],
-   [t('Dernière vérification','Final check'),t('Votre équipe relance le test devant le référent, sans l’aide du consultant. Vous décidez de la mise en ligne.','Your lead watches your team repeat the test independently. You decide when to release.')]]
- ];
- return `<div class="cb-report" id="points-de-suivi">
-  <div class="cb-report-top"><div>${g.file}<strong>${t('Exemple de suivi','Sample review')}</strong></div></div>
-  <div class="cb-report-nav" role="group" aria-label="${t('Étapes de la mission','Engagement stages')}">${phases.map(([label],i)=>`<button data-period="${i}" aria-controls="period-${i}" aria-pressed="${i===1}">${label}</button>`).join('')}</div>
-  <div aria-live="polite" class="cb-paper">${phases.map(([,title,...notes],i)=>`<article id="period-${i}" ${i===1?'':'hidden'}>
-    <div class="bm-file-label">${t('Mission type · Export de commandes','Sample assignment · Order export')}</div>
-    <h3>${title}</h3>
-    ${notes.map(([label,detail],j)=>`<div class="cb-note">${[g.code,g.check,g.right][j]}<div><h4>${label}</h4><p>${detail}</p></div></div>`).join('')}
-  </article>`).join('')}</div>
-  <div class="cb-footnote"><button type="button" data-print>${g.print}<span>${t('Imprimer cette fiche','Print checklist')}</span></button></div>
- </div>`;
-}
-
 function follow(){
- const moments=[
-  [t('Démarrage','Kickoff'),t('À quoi ressemblera la première livraison ?','What will the first delivery look like?'),t('Le référent réunit le développeur et votre équipe support. Ensemble, ils préparent le fichier attendu et conviennent du test à réaliser.','The lead brings your developer and support team together. They agree on the expected file and how to test it.')],
-  [t('En mission','During the engagement'),t('Un écart de 20 € dans le fichier.','The file is off by €20.'),t('Avec le développeur, le référent retrouve la commande à l’origine de l’écart. Il vous soumet la règle à valider et organise un nouveau test avec le support.','Your lead and the developer trace the discrepancy to a single order. The lead asks you to confirm the calculation and arranges a retest with support.')],
-  [t('Passation','Handover'),t('Qui maintiendra cet export demain ?','Who will maintain the export?'),t('Le référent demande à la personne qui reprend le code de reproduire le test sans l’aide du consultant. Elle peut encore lui poser ses questions avant son départ.','The lead asks the new owner to repeat the test independently while the specialist is still available for questions.')]
+ const review=[
+  [g.check,t('Ce qui est prêt','Ready to use'),t('Un client peut choisir son créneau en ligne et recevoir une confirmation par e-mail.','Customers can book a time slot online and receive a confirmation email.')],
+  [g.branch,t('Ce que B&M a fait corriger','What B&M caught and verified'),t('Notre référent a repéré une double réservation. Il a refait le test après la correction du développeur. La deuxième demande est bien bloquée.','Our lead spotted a double booking and repeated the test after the developer’s fix. The second booking is now blocked.')],
+  [g.right,t('Votre décision','Your decision'),t('Lundi, on lance la réservation dans une seule agence ou dans toutes les agences ?','On Monday, should we launch at one branch or at all branches?')]
  ];
  return `<section class="cb-follow cb-section" id="suivi"><div class="cb-bound cb-split">
- <div class="cb-intro">${cap(t('Inclus dans chaque mission de renfort','Included with every specialist'))}
- <h2>${t('Un référent B&M,','A B&M lead,')} <em>${t('chaque semaine.','every week.')}</em></h2>
- <p>${t('Vous fixez les priorités. Entre deux points, votre référent aide le consultant à résoudre les difficultés techniques. Ensemble, vous examinez ce qui fonctionne, ce qui bloque et les décisions à prendre.','You set priorities. Between reviews, your lead helps the specialist work through technical issues. Together you review what works, what needs fixing and which decisions are yours.')}</p>
- <div class="bm-situations" aria-live="polite">${moments.map(([when,example,answer],i)=>`<div data-moment="${i}" ${i===1?'':'hidden'}><span>${t('Exemple','Example')}<i aria-hidden="true"> · </i>${when}</span><h3>${example}</h3><p>${answer}</p></div>`).join('')}</div>
- ${link('/a-propos/#interlocuteurs',t('Qui fait quoi chez B&M ?','Who does what at B&M?'),'text','right')}
- </div>
- ${report()}</div></section>`
+  <div class="cb-intro">${cap(t('Suivi hebdomadaire inclus','Weekly review included'))}
+   <h2>${t('Vous fixez les priorités.','You set priorities.')} <em>${t('B&M encadre le consultant.','We manage the specialist.')}</em></h2>
+   <p>${t('Chaque semaine, votre référent B&M vérifie le travail avec le consultant, suit les corrections et vous montre le résultat. Vous décidez de la suite.','Each week, your B&M lead reviews the work with your specialist, follows up on fixes and shows you the result. You decide what comes next.')}</p>
+   ${link('/a-propos/#interlocuteurs',t('Qui fait quoi chez B&M ?','Who does what at B&M?'),'text','right')}
+  </div>
+  <article class="cb-report" id="points-de-suivi" aria-labelledby="sample-week">
+   <div class="cb-report-top"><div>${g.file}<strong>${t('Exemple de bilan hebdomadaire','Sample weekly update')}</strong></div></div>
+   <div class="cb-paper">
+    <h3 id="sample-week">${t('Réservation en ligne','Online booking')}</h3>
+    ${review.map(([icon,label,detail])=>`<div class="cb-note">${icon}<div><h4>${label}</h4><p>${detail}</p></div></div>`).join('')}
+   </div>
+   <div class="cb-footnote"><button type="button" data-print>${g.print}<span>${t('Imprimer cet exemple','Print this example')}</span></button></div>
+  </article>
+ </div></section>`
 }
 function profilesSection(expanded=false){
  const rows=profileCatalog;
  return `<section class="cb-section cb-roles" id="outsourcing"><div class="cb-bound">
- ${cap(t('Exemples de missions','Sample assignments'))}
+ ${cap(t('Nos trois profils','Our three roles'))}
  <div class="cb-title"><h2>${t('Quel profil recherchez-vous ?','Who do you need?')}</h2><p>${t('Choisissez un profil pour découvrir son rôle et les questions que nous posons en entretien.','Choose a role to see what the specialist does and how we assess candidates.')}</p></div>
  <div class="cb-roledata">${rows.map((profile,i)=>{
  const {slug}=profile;
@@ -258,7 +238,7 @@ function closeHome(){
  <div class="closing-art" aria-hidden="true">${glyph(2)}</div>
  </div></section>`
 }
-export function renfortHome(){return wrap(hero()+follow()+paths()+specialties()+homeProduct()+aboutBand()+journal(true)+closeHome())}
+export function renfortHome(){return wrap(hero()+specialties()+follow()+paths()+homeProduct()+aboutBand()+journal(true)+closeHome())}
 export function renfortProfiles(){return wrap(banner(false)+stack()+profilesSection(true)+compare()+steps()+option()+questions()+end())}
 export function renfortAbout(){return wrap(banner(true)+people()+network()+questions()+end())}
 

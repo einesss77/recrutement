@@ -72,21 +72,6 @@
   window.addEventListener('bm:engagement',syncAll);
   window.addEventListener('bm:player',syncAll);
   reduced.addEventListener('change',syncAll);
-  // On narrow screens the example belongs next to the phase buttons.
-  const stacked=matchMedia('(max-width:900px)');
-  const examples=document.querySelector('.bm-situations');
-  const moveExamples=()=>{
-    if(stacked.matches)document.querySelector('.cb-report-nav').after(examples);
-    else document.querySelector('.cb-follow .cb-intro .cb-link').before(examples);
-  };
-  stacked.addEventListener('change',moveExamples);
-  moveExamples();
-  const moments=[...document.querySelectorAll('[data-moment]')];
-  document.querySelectorAll('[data-period]').forEach((btn,i)=>{
-    btn.addEventListener('click',()=>{
-      moments.forEach((card,j)=>card.hidden=j!==i);
-    });
-  });
   // Only spin the wire drawings when the corresponding section can be seen.
   if ('IntersectionObserver' in window) {
     const inView=new IntersectionObserver(entries=>{
