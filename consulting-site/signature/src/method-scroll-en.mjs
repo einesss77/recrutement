@@ -1,4 +1,10 @@
 export default {
+  'Ce site présente les services et la méthode de B&M Digital Consulting.':'This website describes the services and approach of B&M Digital Consulting.',
+  'Revue de la version':'Release review',
+  'Tester le parcours':'Test the workflow',
+  'Identifier les écarts':'Identify discrepancies',
+  'Valider les ajustements':'Agree on changes',
+  'VALIDATION':'APPROVAL',
   'Découvrir les étapes':'Explore the steps',
   'LE PROJET, EN CONTINU':'THE PROJECT, MOVING FORWARD',
   'B&M / MÉTHODE':'B&M / METHOD',

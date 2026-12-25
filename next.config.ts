@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
       { source: "/consulting/:path*.html", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/realisations/:path*", destination: "/solutions-sur-mesure", permanent: false },
+      { source: "/en/realisations/:path*", destination: "/en/solutions-sur-mesure", permanent: false },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
@@ -25,8 +31,9 @@ const nextConfig: NextConfig = {
         { source: "/", destination: "/consulting/index.html" },
         { source: "/en", destination: "/consulting/en/index.html" },
         ...[
-          "profils-et-squads", "solutions-sur-mesure", "realisations",
-          "realisations/exemple-web", "realisations/exemple-mobile",
+          "profils-et-squads", "solutions-sur-mesure",
+          "blog", "blog/premiere-semaine-developpeur", "blog/suivi-mission",
+          "blog/tester-import-data", "blog/evaluer-assistant-ia",
           "services/application-mobile", "services/application-web-saas",
           "services/logiciel-metier", "services/intelligence-artificielle",
           "a-propos", "notre-methode", "contact", "mentions-legales", "confidentialite", "cookies",
@@ -38,10 +45,7 @@ const nextConfig: NextConfig = {
         { source: "/sitemap.xml", destination: "/consulting/sitemap.xml" },
         { source: "/sitemap-pages.xml", destination: "/consulting/sitemap-pages.xml" },
       ],
-      afterFiles: [
-        { source: "/en/realisations/:slug", destination: `${process.env.BM_CMS_ORIGIN || "http://127.0.0.1:4348"}/en/realisations/:slug` },
-        { source: "/realisations/:slug", destination: `${process.env.BM_CMS_ORIGIN || "http://127.0.0.1:4348"}/realisations/:slug` },
-      ],
+      afterFiles: [],
       fallback: [],
     };
   },

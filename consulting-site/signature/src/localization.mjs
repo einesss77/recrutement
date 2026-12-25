@@ -25,7 +25,7 @@ export function localiseHTML(html,dictionary,path='/'){
   if(tag==='html')token=token.replace('lang="fr"','lang="en"');
   const language=token.match(/data-locale-link="(fr|en)"/)?.[1];
   if(language){token=token.replace(/\saria-current="[^"]*"/g,'').replace(/href="[^"]*"/,`href="${language==='en'?'/en'+path:path}"`);if(language==='en')token=token.replace(/>$/,' aria-current="page">')}
-  token=token.replace(/\b(aria-label|alt|placeholder|title|content)="([^"]*)"/g,(whole,attr,value)=>{
+  token=token.replace(/\b(aria-label|data-play|data-stop|alt|placeholder|title|content)="([^"]*)"/g,(whole,attr,value)=>{
    const translated=translate(value,dictionary);return translated===null?whole:`${attr}="${escapeAttribute(translated)}"`;
   });
   if(tag==='link'&&token.includes('rel="canonical"'))token=token.replace(/href="(https?:\/\/[^/"]+)([^"]*)"/,(_,origin,route)=>`href="${origin}${englishURL(route||'/')}"`);

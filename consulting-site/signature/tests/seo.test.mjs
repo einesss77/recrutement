@@ -2,6 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {seoConfig,renderSEO,canIndex,canonicalPath,sitemap,sitemapPages,robots,commercialPages} from '../src/seo.mjs';
 import {localiseHTML} from '../src/localization.mjs';
+import {blogPages} from '../src/journal.mjs';
+import {posts,journalEnglish} from '../src/posts.mjs';
+
+test('journal links all four bilingual articles to their video and metadata',()=>{
+ assert.equal(posts.length,4);
+ assert.equal(new Set(posts.map(p=>p.clip)).size,4);
+ const index=blogPages[0][3]();
+ for(const post of posts){
+  assert.ok(index.includes('href="'+post.path+'"'));
+  const body=blogPages.find(([path])=>path===post.path)[3]();
+  const english=localiseHTML(body,journalEnglish,post.path);
+  assert.ok(english.includes('data-watch="'+post.clip+'"'));
+  assert.ok(english.includes('href="/en/contact/?besoin=profil"'));
+  assert.equal(post.beats.length,3);
+  for(const key of [post.title,post.lead,...post.beats,...post.parts.flat(),...post.takeaway]){
+   assert.ok(journalEnglish[key],key);
+   assert.ok(english.includes(journalEnglish[key]),key);
+  }
+  const html=renderSEO({path:post.path,locale:'en'},production);
+  assert.ok(html.includes('BlogPosting'));
+  assert.ok(html.includes(journalEnglish[post.title]));
+ }
+});
 
 const production={origin:'https://seo.example',indexing:true};
 test('preview builds cannot enable indexing, even with production flags',()=>{
@@ -14,7 +37,7 @@ test('canonical origins reject private hosts, credentials, paths and insecure UR
  for(const value of ['http://seo.example','https://localhost','https://127.0.0.1','https://user:secret@seo.example','https://seo.example/subpage','https://seo.example?q=1'])assert.throws(()=>seoConfig({BM_SITE_URL:value}));
 });
 test('only genuine commercial routes can be indexed',()=>{
- for(const path of ['/gestion-realisations/','/en/gestion-realisations/','/realisations/exemple-web/','/realisations/test-demo/','/realisations/projet/','/404/','/confidentialite/']){
+ for(const path of ['/realisations/','/en/realisations/','/gestion-realisations/','/en/gestion-realisations/','/realisations/exemple-web/','/realisations/test-demo/','/realisations/projet/','/404/','/confidentialite/']){
   assert.equal(canIndex(path),false,path);
   assert.match(renderSEO({path,title:'Private',description:'Private'},production),/noindex,follow/);
  }
@@ -46,7 +69,8 @@ test('sitemaps contain only canonical public routes and stay empty in preview',(
  assert.equal(new Set(locations).size,locations.length);
  assert.ok(locations.every(url=>!/(test-|exemple-|gestion|admin|projet\/|cookies)/.test(url)));
  assert.ok(!sitemapPages({...production,indexing:false}).includes('<loc>'));
- assert.match(sitemap(production),/sitemap-projects.xml/);
+ assert.match(sitemap(production),/sitemap-pages.xml/);
+ assert.doesNotMatch(sitemap(production),/sitemap-projects.xml/);
  assert.match(robots(production),/Sitemap: https:\/\/seo.example\/sitemap.xml/);
  assert.equal(robots({...production,indexing:false}),'User-agent: *\nDisallow: /\n');
 });

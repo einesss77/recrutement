@@ -42,28 +42,45 @@
   const service = Object.hasOwn(services, requestedService) ? services[requestedService] : '';
   const automation = params.get('sujet') === 'automatisation';
   const requestedNeed = params.get('besoin');
-  const topic = profile || service || (automation ? 'Automatisation' : '');
+  const pilot = params.get('pilotage') === 'bm';
   let need = '';
   if (service || automation) need = 'solution';
   if (profile) need = 'profil';
   if (['profil', 'squad', 'solution', 'autre'].includes(requestedNeed)) need = requestedNeed;
+  if (!need && pilot) need = 'autre';
+  const topic = need === 'profil' ? profile : need === 'solution' ? service || (automation ? 'Automatisation' : '') : '';
+  const pilotField = form.elements.pilotage;
+  const pilotControl = form.querySelector('[data-pilot-control]');
   const status = form.querySelector('.form-status');
   const result = form.querySelector('[data-contact-result]');
   const brief = form.querySelector('[data-contact-brief]');
   const topicLine = form.querySelector('[data-contact-topic]');
   const translate = value => window.BMI18N?.t(value) ?? value;
 
+  const roleField=form.querySelector('select[name=role]');
+  if (profile) roleField.value=requestedProfile;
   if (need) form.elements.besoin.value = need;
-  if (topic) {
-   topicLine.textContent = topic;
-   topicLine.hidden = false;
+  pilotField.checked = pilot;
+  function showTopic(){
+   const selected = form.elements.besoin.value;
+   pilotField.disabled = selected === 'solution';
+   pilotControl.hidden = pilotField.disabled;
+   roleField.disabled=selected!=='profil';
+   form.querySelector('[data-rolepick]').hidden=roleField.disabled;
+   form.querySelector('[data-included]').hidden=!['profil','squad'].includes(selected);
+   const detail=selected==='profil' ? profiles[roleField.value] : selected===need ? topic : '';
+   topicLine.textContent = translate(detail || '');
+   topicLine.hidden = !detail;
+   topicLine.classList.toggle('bm-sr',selected==='profil');
   }
+  showTopic();
+  document.addEventListener('DOMContentLoaded',showTopic,{once:true});
   form.hidden = false;
 
   form.addEventListener('input', () => {
    result.hidden = true;
    brief.value = '';
-   topicLine.hidden = !topic || form.elements.besoin.value !== need;
+   showTopic();
    status.textContent = '';
   });
   form.addEventListener('submit', event => {
@@ -92,18 +109,33 @@
    const name = String(data.get('nom') || '').trim();
    const company = String(data.get('entreprise') || '').trim();
    const selectedLabel = selected.nextElementSibling.textContent.trim();
-   const selectedTopic = need === data.get('besoin') ? translate(topic) : '';
-   const details = [selectedLabel, selectedTopic, [name, company].filter(Boolean).join(' · ')].filter(Boolean);
-   brief.value = [translate('Brief projet B&M'), '', ...details, '', message].join('\n');
+   const selectedTopic = [topicLine.hidden ? '' : topicLine.textContent, data.get('pilotage') === 'bm' ? translate('Pilotage produit en option') : ''].filter(Boolean).join(' · ');
+   const en = document.documentElement.lang === 'en';
+   const description = [data.get('besoin')==='profil' && roleField.value ? '' : selectedLabel, selectedTopic].filter(Boolean).join(' · ');
+   const opener = en ? 'I’d like to discuss a project with your team.' : 'Je souhaite échanger avec votre équipe.';
+   const closing = en ? 'What would you recommend as a first step?' : 'Quelle première étape me proposez-vous ?';
+   const signature = [name, company].filter(Boolean).join(' · ');
+   brief.value = [translate('Bonjour B&M,'), '', opener, '', description, message, '', closing, '', en?'Thank you,':'Merci,', signature].join('\n').trim();
    result.hidden = false;
-   status.textContent = translate('Votre brief est prêt à partager.');
-   brief.focus();
+   const tooLong=encodeURIComponent(brief.value).length>1850;
+   form.querySelector('[data-brief-chat]').hidden=tooLong;
+   status.textContent = tooLong ? (en?'Copy the full text for WhatsApp or LinkedIn.':'Copiez le texte complet pour WhatsApp ou LinkedIn.') : (en?'Your draft is ready. Nothing has been sent yet.':'Votre message est prêt. Rien n’a encore été envoyé.');
+   brief.focus({preventScroll:true});
+   brief.setSelectionRange(0,0);
+   brief.scrollTop = 0;
+   result.scrollIntoView({block:'start'});
   });
 
+  form.querySelector('[data-brief-chat]').addEventListener('click',event=>{
+   if(result.hidden || !brief.value)return;
+   const target=new URL(event.currentTarget.dataset.url);
+   target.searchParams.set('text',brief.value);
+   window.open(target.href,'_blank','noopener,noreferrer');
+  });
   form.querySelector('[data-contact-copy]').addEventListener('click', async () => {
    try {
     await navigator.clipboard.writeText(brief.value);
-    status.textContent = translate('Brief copié.');
+    status.textContent = document.documentElement.lang==='en'?'Copied. Paste into WhatsApp or LinkedIn.':'Message copié. Collez-le dans WhatsApp ou LinkedIn.';
    } catch {
     brief.focus();
     brief.select();

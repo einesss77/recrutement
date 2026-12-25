@@ -26,8 +26,11 @@ const xml=await readFile(new URL('sitemap-pages.xml',root),'utf8');
 const locations=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
 assert.equal(locations.length,settings.indexing?Object.keys(commercialPages).length*2:0);
 for(const url of locations){assert(url.startsWith(settings.origin));assert(canIndex(new URL(url).pathname));}
-for(const path of ['gestion-realisations/','realisations/exemple-web/','en/realisations/exemple-mobile/','realisations/projet/']){
+for(const path of ['gestion-realisations/','mentions-legales/','en/confidentialite/']){
  const html=await readFile(new URL(path+'index.html',root),'utf8');assert.match(html,/content="noindex,follow"/);
+}
+for (const path of ['realisations/', 'en/realisations/']) {
+  await assert.rejects(stat(new URL(path,root)), {code:'ENOENT'});
 }
 const robotFile=await readFile(new URL('robots.txt',root),'utf8');
 if(settings.indexing)assert.ok(robotFile.includes(`Sitemap: ${settings.origin}/sitemap.xml`));else assert.match(robotFile,/Disallow: \/\n/);
