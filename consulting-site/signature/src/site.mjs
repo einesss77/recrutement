@@ -66,8 +66,7 @@ export function contact() {
       <div class="contact-intro">
         ${eyebrow('PREMIER ÉCHANGE')}
         <h1>Parlons de<br><em>votre besoin.</em></h1>
-        <p>Que voulez-vous réaliser, et pour quand ? Lors du premier échange, nous précisons ensemble les compétences nécessaires, les délais et le budget.</p>
-        <p class="bm-next">Quelques lignes sur votre projet ou votre besoin de renfort suffisent pour commencer.</p>
+        <p>Vous cherchez un développeur ou une équipe ? Dites-nous ce que vous voulez faire et quand vous souhaitez commencer.</p>
         <div class="contact-channel">
           
           ${channels(true)}
@@ -77,11 +76,11 @@ export function contact() {
         <div class="form-heading">
           
           <h2>Votre demande à B&M</h2>
-          <p>Ouvrez votre message dans WhatsApp ou copiez-le pour LinkedIn. Vous choisissez quand l’envoyer.</p>
+          <p>Préparez votre message, puis envoyez-le sur WhatsApp ou LinkedIn.</p>
         </div>
         <form data-contact data-profiles='${JSON.stringify(profileNames).replaceAll("'", '&#39;')}' data-services='${JSON.stringify(serviceNames).replaceAll("'", '&#39;')}' novalidate hidden>
           <fieldset>
-            <legend>Type d’accompagnement <span aria-hidden="true">*</span></legend>
+            <legend>Votre besoin <span aria-hidden="true">*</span></legend>
             <div class="need-options">${options.map(([value, label]) => `<label><input type="radio" name="besoin" value="${value}" required aria-describedby="error-besoin"><span>${label}</span></label>`).join('')}</div>
             <p class="field-error" data-error="besoin" id="error-besoin"></p>
           </fieldset>
@@ -89,13 +88,13 @@ export function contact() {
             <select name="role"><option value="">À préciser avec B&M</option>${profileCatalog.map(p=>`<option value="${p.slug}">${p.name}</option>`).join('')}</select>
           </label>
           <p class="contact-topic" data-contact-topic hidden></p>
-          <p class="bm-included" data-included hidden>Le référent B&M et le point hebdomadaire sont inclus.</p>
+          <p class="bm-included" data-included hidden>B&M assure le management et fait le point avec vous chaque semaine.</p>
           <label class="rn-pilot" data-pilot-control>
             <input type="checkbox" name="pilotage" value="bm">
             <span>Confier aussi le pilotage produit à B&M</span>
           </label>
           <div class="contact-message-field">
-            <label for="project-message">Que souhaitez-vous livrer ? <span aria-hidden="true">*</span></label>
+            <label for="project-message">De quoi avez-vous besoin ? <span aria-hidden="true">*</span></label>
             <textarea id="project-message" name="message" rows="4" minlength="20" maxlength="4000" required placeholder="Nous cherchons un développeur pour…" aria-describedby="error-message"></textarea>
             <span class="field-error" data-error="message" id="error-message"></span>
           </div>

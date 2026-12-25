@@ -30,7 +30,7 @@ const logo=id=>readFileSync(new URL('../public/assets/technologies/'+id+'.svg',i
 const stack=()=>`<section class="cb-tools" aria-label="${t('Exemples de technologies','Technology examples')}"><div class="cb-bound">${Object.entries(brands).map(([id,name])=>`<span>${logo(id)}<b>${name}</b></span>`).join('')}</div></section>`;
 
 function hero(){
- const lines=[t('Des consultants IT','IT specialists'),t('dans votre équipe.','on your team.'),t('B&M les encadre.','Managed by B&M.')];
+ const lines=[t('Des experts IT','IT specialists'),t('dans votre équipe.','on your team.'),t('B&M les encadre.','Managed by B&M.')];
  const pause=shape('<path class="mv-bars" stroke-width="2.6" d="M8 5v14M16 5v14"/><path class="mv-play" d="M7 5l11 7-11 7Z"/>');
  return `<section class="mv-intro kh-hero" data-lead aria-labelledby="mission-title">
   <div class="mv-film" aria-hidden="true">
@@ -49,8 +49,8 @@ function hero(){
      <span>${t('Cabinet de conseil IT à Dubaï','IT consultancy based in Dubai')}</span>
     </div>
     <h1 class="mv-words" id="mission-title">${lines.map((text,i)=>`<span><b style="--line:${i}">${text}</b></span>`).join(' ')}</h1>
-    <p>${t('Vous choisissez votre consultant full stack, data ou IA parmi les profils que nous sélectionnons en Europe et en Afrique du Nord. Chaque semaine, votre référent B&M vérifie les livraisons et vous aide à lever les blocages.','You choose a full-stack, data or AI specialist from the people we shortlist in Europe and North Africa. Each week, your B&M lead reviews deliveries and helps resolve blockers.')}</p>
-    <div class="cb-actions">${link(profileURL(),t('Trouver un consultant','Find a specialist'),'primary',null)}${link('#suivi',t('Voir le suivi','See how it works'),'ghost',null)}</div>
+    <p>${t('Nous sélectionnons des profils full stack, data et IA. Vous choisissez la personne qui rejoint votre équipe. Nous assurons son management.','We shortlist full-stack developers, data engineers and AI engineers. You choose who joins your team. We manage them.')}</p>
+    <div class="cb-actions">${link(profileURL(),t('Trouver un profil','Find a specialist'),'primary',null)}${link('#suivi',t('Voir le suivi','See how it works'),'ghost',null)}</div>
    </div>
   </div>
   <button type="button" data-motion-toggle hidden aria-pressed="false" aria-label="${t('Mettre les animations en pause','Pause animations')}">${pause}<span data-motion-label>Pause</span></button>
@@ -65,9 +65,9 @@ function footage(file){
 const playControl=()=>`<button hidden type="button" class="cut-play" data-cut-play aria-label="${t('Lire la vidéo','Play video')}" data-play="${t('Lire la vidéo','Play video')}" data-stop="${t('Mettre la vidéo en pause','Pause video')}">${g.play}${shape('<path d="M8 5v14M16 5v14" stroke-width="3"/>')}</button>`;
 function paths(){
  const rows=[
-  ['renfort',t('Un consultant IT','One IT specialist'),t('Vous avez déjà une équipe et il vous manque une compétence. Nous évaluons les candidats sur un problème proche du vôtre. Vous rencontrez le consultant avant de décider.','You have a team and need a specific skill. We assess candidates on a problem similar to yours. You meet the specialist before you decide.'),t('Vous choisissez votre consultant.','You choose your specialist.'),t('Voir les trois profils','Explore all three roles'),'#outsourcing'],
-  ['collectif',t('Une équipe dédiée','A dedicated team'),t('Nous assemblons les compétences nécessaires à votre produit. Votre référent coordonne les spécialistes et vous indique ce qui doit être tranché pour tenir le prochain jalon.','We bring together the skills your product requires. Your B&M lead coordinates the team and flags the decisions needed to reach the next milestone.'),t('Une équipe, un interlocuteur.','One team, one point of contact.'),t('Former mon équipe','Build my team'),'/contact/?besoin=squad'],
-  ['logiciel',t('Un projet sur mesure','A custom project'),t('B&M conçoit et développe votre outil avec vos utilisateurs. Vous testez chaque version et décidez quand la mettre en service.','B&M designs and builds your tool alongside its users. You test each version and decide when to launch.'),t('Du premier prototype à la mise en ligne.','From first prototype to launch.'),t('Décrire mon projet','Describe my project'),'/contact/?besoin=solution']
+  ['renfort',t('Un expert IT','One specialist'),t('Nous sélectionnons des candidats selon vos besoins. Vous les rencontrez et choisissez qui rejoint votre équipe.','We shortlist candidates for your needs. You meet them and choose who joins your team.'),t('Vous choisissez votre expert.','You choose your specialist.'),t('Voir les trois profils','Explore all three roles'),'#outsourcing'],
+  ['collectif',t('Une équipe dédiée','A dedicated team'),t('Nous réunissons les compétences nécessaires à votre projet et coordonnons le travail de l’équipe.','We bring together the skills your project needs and coordinate the team’s work.'),t('Une équipe, un interlocuteur.','One team, one point of contact.'),t('Former mon équipe','Build my team'),'/contact/?besoin=squad'],
+  ['logiciel',t('Un projet sur mesure','A custom project'),t('Nous concevons et développons votre logiciel avec vous, de la première maquette à la mise en ligne.','We design and build your software with you, from the first mockup to launch.'),t('Du premier prototype à la mise en ligne.','From first prototype to launch.'),t('Décrire mon projet','Describe my project'),'/contact/?besoin=solution']
  ];
  return `<section class="mv-paths cb-section" id="accompagnements"><div class="cb-bound mv-case">
   <div class="mv-frame cut" data-kh-reveal>
@@ -116,26 +116,29 @@ function specialties(){
  </div></section>`
 }
 function follow(){
- const review=[
-  [g.check,t('Ce qui est prêt','Ready to use'),t('Un client peut choisir son créneau en ligne et recevoir une confirmation par e-mail.','Customers can book a time slot online and receive a confirmation email.')],
-  [g.branch,t('Ce que B&M a fait corriger','What B&M caught and verified'),t('Notre référent a repéré une double réservation. Il a refait le test après la correction du développeur. La deuxième demande est bien bloquée.','Our lead spotted a double booking and repeated the test after the developer’s fix. The second booking is now blocked.')],
-  [g.right,t('Votre décision','Your decision'),t('Lundi, on lance la réservation dans une seule agence ou dans toutes les agences ?','On Monday, should we launch at one branch or at all branches?')]
+ const commitments=[
+  ['trend','<path d="M4 35h32M6 28l9-10 7 5L35 8M25 8h10v10"/><path class="bm-ink" d="M7 35v-3m8 3v-9m8 9v-6m8 6V21"/>',
+   t('Suivi des performances','Performance reviews'),t('Chaque semaine, nous vérifions la qualité du travail et le respect de vos objectifs.','Every week, we review the quality of the work and progress against your goals.')],
+  ['tech','<path d="m12 10-10 10 10 10m16-20 10 10-10 10"/><path class="bm-ink" d="M24 5 16 35"/>',
+   t('Appui technique','Technical support'),t('En cas de blocage, nous aidons votre développeur à trouver et à tester une solution.','If your developer gets stuck, we help them find and test a solution.')],
+  ['team','<circle cx="13" cy="12" r="6"/><path d="M2 34v-3a11 11 0 0 1 22 0v3"/><g class="bm-ink"><path d="M24 6a6 6 0 0 1 0 12m3 3a11 11 0 0 1 11 10v3"/></g>',
+   t('Suivi individuel','One-to-one support'),t('Nous échangeons en tête-à-tête avec votre développeur sur son intégration et sa charge de travail.','We meet with your developer one to one to discuss their workload and how they’re settling into the team.')],
+  ['chat','<path d="M5 5h30v23H18L8 36v-8H5Z"/><path class="bm-ink" d="M12 14h16m-16 6h10"/>',
+   t('Un seul interlocuteur','One point of contact'),t('La même personne chez B&M vous accompagne et intervient si la collaboration se complique.','You always speak to the same person at B&M. They step in if collaboration becomes difficult.')]
  ];
- return `<section class="cb-follow cb-section" id="suivi"><div class="cb-bound cb-split">
-  <div class="cb-intro">${cap(t('Suivi hebdomadaire inclus','Weekly review included'))}
-   <h2>${t('Vous fixez les priorités.','You set priorities.')} <em>${t('B&M encadre le consultant.','We manage the specialist.')}</em></h2>
-   <p>${t('Chaque semaine, votre référent B&M vérifie le travail avec le consultant, suit les corrections et vous montre le résultat. Vous décidez de la suite.','Each week, your B&M lead reviews the work with your specialist, follows up on fixes and shows you the result. You decide what comes next.')}</p>
-   ${link('/a-propos/#interlocuteurs',t('Qui fait quoi chez B&M ?','Who does what at B&M?'),'text','right')}
-  </div>
-  <article class="cb-report" id="points-de-suivi" aria-labelledby="sample-week">
-   <div class="cb-report-top"><div>${g.file}<strong>${t('Exemple de bilan hebdomadaire','Sample weekly update')}</strong></div></div>
-   <div class="cb-paper">
-    <h3 id="sample-week">${t('Réservation en ligne','Online booking')}</h3>
-    ${review.map(([icon,label,detail])=>`<div class="cb-note">${icon}<div><h4>${label}</h4><p>${detail}</p></div></div>`).join('')}
+ return `<section class="cb-follow cb-section" id="suivi" aria-labelledby="bm-management">
+  <div class="cb-bound bm-management" id="points-de-suivi">
+   <div class="cb-intro">${cap(t('Inclus dans la mission','Included in every assignment'))}
+    <h2 id="bm-management">${t('Vous renforcez votre équipe.','Grow your team.')} <em>${t('Nous assurons le management.','We handle management.')}</em></h2>
+    <p>${t('Votre développeur travaille avec votre équipe. Vous fixez ses priorités.','Your developer works with your team. You set the priorities.')}</p>
    </div>
-   <div class="cb-footnote"><button type="button" data-print>${g.print}<span>${t('Imprimer cet exemple','Print this example')}</span></button></div>
-  </article>
- </div></section>`
+   <div class="bm-services">${commitments.map(([key,icon,title,copy])=>`<article data-kh-reveal>
+    <svg class="bm-symbol bm-${key}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icon}</svg>
+    <div><h3>${title}</h3><p>${copy}</p></div>
+   </article>`).join('')}</div>
+    ${link('/contact/?besoin=profil',t('Parler à B&M','Talk to B&M'),'dark',null)}
+  </div>
+ </section>`;
 }
 function profilesSection(expanded=false){
  const rows=profileCatalog;
@@ -156,8 +159,8 @@ function profilesSection(expanded=false){
 }
 function compare(){
  const content=[
- [t('Renfort individuel','Individual specialist'),t('Un spécialiste rejoint votre équipe. Vous organisez le travail et validez les livraisons. Le référent B&M suit l’intégration et les points techniques.','One specialist joins your team. You manage the work and approve releases. Your B&M lead supports onboarding and technical reviews.'),profileURL(),t('Rechercher un profil','Find a specialist')],
- [t('Équipe dédiée','Dedicated team'),t('Plusieurs spécialistes interviennent sur un même projet. Vous définissez avec nous les rôles, les dépendances et les points de validation.','Several specialists work on the same project. Together we outline roles, dependencies and approval points.'),'/contact/?besoin=squad',t('Constituer une équipe','Build a team')]];
+ [t('Renfort individuel','Individual specialist'),t('Vous choisissez la personne qui rejoint votre équipe. Nous l’aidons à prendre ses marques et suivons son travail.','You choose who joins your team. We help them settle in and review their work.'),profileURL(),t('Rechercher un profil','Find a specialist')],
+ [t('Équipe dédiée','Dedicated team'),t('Vous nous présentez votre projet. Nous formons une équipe et coordonnons son travail.','Tell us about your project. We put together a team and coordinate its work.'),'/contact/?besoin=squad',t('Constituer une équipe','Build a team')]];
  return `<section id="formats" class="cb-section cb-compare"><div class="cb-bound">${cap(t('Formats de mission','Engagement models'))}<div class="cb-twins">${content.map(([title,p,url,btn],i)=>`<article><h2>${title}</h2><p>${p}</p>${link(url,btn,'text')}</article>`).join('')}</div></div></section>`
 }
 function aboutBand(){
@@ -165,7 +168,7 @@ function aboutBand(){
   <div class="cb-bound mv-local">
    <div class="mv-geo-title" data-kh-reveal>${cap(t('B&M Digital Consulting','B&M Digital Consulting'))}
     <h2>${t('Dubaï, Tunis, Paris.','Dubai, Tunis, Paris.')}<br>${t('Nos horaires en commun.','Shared working hours.')}</h2>
-    <p>${t('B&M Digital Consulting est un cabinet de conseil IT basé à Dubaï. Nous travaillons avec des consultants en Europe et en Afrique du Nord, notamment en Tunisie. Avant l’entretien, nous vérifions leur langue de travail et les créneaux qu’ils peuvent partager avec vous.','B&M Digital Consulting is an IT consultancy based in Dubai. We work with specialists in Europe and North Africa, particularly Tunisia. Before the interview, we check their working language and the hours they can share with your team.')}</p>
+    <p>${t('Basés à Dubaï, nous recrutons en Europe et en Afrique du Nord, notamment en Tunisie. Nous vérifions que les horaires et la langue de travail vous conviennent.','Based in Dubai, we recruit in Europe and North Africa, especially Tunisia. We check that each candidate’s hours and working language suit your team.')}</p>
     ${link('/a-propos/',t('Découvrir B&M','About B&M'),'text','right')}
    </div>
    <div class="mv-times" data-kh-reveal>
@@ -184,11 +187,11 @@ function homeProduct(){
  return `<section class="cb-section bm-product" id="pilotage"><div class="cb-bound">
  <div class="cut product-cut" data-kh-reveal>${footage('pilotage')}${playControl()}</div>
  <div class="cb-intro">${cap(t('Pilotage produit en option','Optional product leadership'))}
- <h2>${t('Vous fixez le cap.','You set the direction.')} <em>${t('B&M pilote le produit.','We manage delivery.')}</em></h2>
- <p>${t('Nous organisons les priorités avec vous, précisons les critères de validation et animons les démonstrations. Vous gardez la décision sur les mises en production.','We help you prioritise, agree acceptance criteria and run demos. You decide when to release.')}</p>
+ <h2>${t('Vous voulez aussi','Need help')} <em>${t('nous confier le projet ?','running the project?')}</em></h2>
+ <p>${t('Nous planifions les tâches, organisons les tests et vous présentons les avancées. Vous décidez quand lancer votre produit.','We plan tasks, organise tests and show you the progress. You decide when to launch.')}</p>
  ${link('/contact/?besoin=autre&amp;pilotage=bm',t('Discuter du pilotage','Discuss product leadership'),'dark')}
  <div class="product-example"><h3>${t('Pour un projet IA','For AI projects')}</h3>
- <p>${t('Quelles sources autoriser ? Quand faire valider une réponse par un humain ? Nous fixons ces règles avec vos équipes avant les premiers tests.','Which sources can the model use? When should a person check its answers? We agree these rules with your team before testing begins.')}</p>
+ <p>${t('Nous testons les réponses de l’IA sur vos propres cas et définissons avec vous quand une personne doit prendre le relais.','We test AI answers on your own use cases and agree when a person should step in.')}</p>
  ${link('/services/intelligence-artificielle/',t('Notre approche IA','Our AI practice'),'text','right')}</div>
  </div></div></section>`
 }
@@ -196,7 +199,7 @@ function option(){
  return `<section class="cb-section cb-product" id="pilotage"><div class="cb-bound cb-split">
  <div class="cb-intro">${cap(t('Pilotage produit en option','Optional product leadership'))}
  <h2>${t('Vous voulez déléguer','Want us to manage')} <br>${t('le pilotage ?','product delivery?')}</h2>
- <p>${t('Si vous le souhaitez, B&M prépare les priorités avec vous, rédige les critères de validation et organise les démonstrations. Vous gardez la décision sur les mises en production.','B&M can help you set priorities, write acceptance criteria and organise demos. You decide when to release.')}</p>
+ <p>${t('B&M peut aussi organiser le travail, les tests et les démonstrations. Vous décidez quand lancer votre produit.','We can also plan the work, tests and demos. You decide when to launch.')}</p>
  ${link('/contact/?besoin=autre&amp;pilotage=bm',t('Discuter du pilotage','Discuss product leadership'),'text')}</div>
  <div class="cb-decision"><picture><img loading="lazy" src="/assets/atelier.webp" width="1250" height="704" alt=""></picture><div>
  <h3>${t('Comment cadrer un projet IA ?','How do we scope an AI project?')}</h3>
@@ -215,25 +218,25 @@ function banner(about){
  ${about?`<img src="/assets/renfort-dubai.webp" width="1942" height="809" alt="">`:'<picture><img src="/assets/binome.webp" width="1600" height="900" alt=""></picture>'}
  <div class="cb-bound">${cap(about?'B&M Digital Consulting':t('Les profils IT','IT roles'))}
  <h1>${about?t('B&M, cabinet de','B&M, an IT'):t('Full stack, data, IA.','Full stack, data, AI.')} <br>${about?t('conseil IT à Dubaï.','consultancy in Dubai.'):t('Qui vous manque ?','Who do you need?')}</h1>
- <p>${about?t('Fondé en 2022, notre cabinet aide les startups et les PME à renforcer leurs équipes et à développer leurs logiciels. Nous sélectionnons des consultants en Europe et en Afrique du Nord, notamment en Tunisie, et les encadrons pendant leur mission.','Founded in 2022, our consultancy helps startups and small businesses grow their teams and build software. We source specialists in Europe and North Africa, particularly Tunisia, and support them throughout the engagement.'):t('Nous partons du travail que vous voulez confier. Pour chaque candidat, nous vérifions les compétences, la disponibilité et les horaires avant de vous proposer un entretien. Vous choisissez la personne et un référent B&M suit sa mission.','We start with the work you need done. We check skills, availability and working hours before proposing an interview. You choose the specialist and a B&M lead supports them throughout the assignment.')}</p>
+ <p>${about?t('Depuis 2022, nous aidons les startups et les PME à renforcer leurs équipes. Nous recrutons en Europe et en Afrique du Nord et assurons le management tout au long de la mission.','Since 2022, we’ve helped startups and small businesses grow their teams. We recruit across Europe and North Africa and manage each specialist throughout the assignment.'):t('Vous nous dites ce que vous voulez faire. Nous vérifions les compétences et les disponibilités des candidats. Vous choisissez après l’entretien.','Tell us what you want to build. We check candidates’ skills and availability. You choose after meeting them.')}</p>
  <div class="cb-actions">${about?link('/contact/',t('Parler à B&M','Talk to B&M')):link('#outsourcing',t('Explorer les profils','Explore roles'),'primary','down')}${about?places():link('#formats',t('Les formats','Compare options'),'ghost','down')}</div></div></section>`
 }
 function steps(){
  const list=[
- [t('Cadrer le besoin','Define the role'),t('Nous précisons le premier livrable, les outils et l’autonomie attendue. Vous rencontrez le consultant et convenez du tarif, de la durée et du démarrage avant de vous engager.','We agree on the first deliverable, tools and level of independence. You meet the specialist and agree on the rate, duration and start date before committing.')],
- [t('Préparer l’arrivée','Prepare onboarding'),t('Nous identifions avec vous les accès, les interlocuteurs et le premier objectif. Votre référent échange avec le consultant et vous pour vérifier que chacun dispose des informations utiles.','We agree on access, key contacts and a first goal. Your lead checks with you and the consultant that everyone has what they need.')],
- [t('Suivre le travail','Review progress'),t('Chaque semaine, le référent examine avec vous ce qui a été livré et ce qui reste à tester. Pour chaque blocage, vous savez qui intervient et quand vérifier le résultat.','Each week, your lead reviews what was delivered and what still needs testing with you. For each blocker, you know who will act and when to review the outcome.')],
- [t('Résoudre un désaccord','Resolve disagreements'),t('Si la collaboration se complique, le référent échange séparément avec vous et le consultant. Vous convenez ensuite d’un changement concret et d’une date pour en mesurer l’effet.','If the collaboration runs into trouble, your lead speaks separately with you and the consultant. Together you agree on a specific change and a date to review the outcome.')],
- [t('Organiser la passation','Arrange handover'),t('En fin de mission, le consultant transmet le travail et les éléments de documentation convenus. Le référent recense avec vous les questions encore ouvertes.','At the end of the engagement, the consultant hands over the work and agreed documentation. The lead reviews outstanding issues with you.')]];
- return `<section id="suivi-mission" class="cb-section cb-steps-area"><div class="cb-bound cb-split"><div class="cb-intro">${cap(t('Suivi de mission','Ongoing support'))}<h2>${t('Le rôle de votre référent.','What your B&M lead does.')}</h2><p>${t('Vous définissez les priorités et validez les livraisons. B&M accompagne la personne qui rejoint votre équipe et suit les actions convenues.','You set priorities and approve releases. B&M supports the person joining your team and follows up on agreed actions.')}</p>${link('/#points-de-suivi',t('Voir un exemple de suivi','See a sample review'),'text','right')}</div>
+ [t('Choisir le profil','Choose a specialist'),t('Vous rencontrez les candidats. Vous connaissez le tarif, les horaires et la date de démarrage avant de choisir.','You meet the candidates and know the rate, hours and start date before making a decision.')],
+ [t('Préparer l’arrivée','Prepare onboarding'),t('Nous préparons avec vous les accès aux outils et la première tâche à confier.','Together we arrange access to your tools and agree on a first task.')],
+ [t('Suivre le travail','Review progress'),t('Chaque semaine, B&M vérifie les résultats et vous signale les éventuels retards.','Each week we review progress and flag any delays.')],
+ [t('Résoudre un désaccord','Resolve disagreements'),t('Nous écoutons chacun, proposons une solution et vérifions qu’elle fonctionne.','We hear both sides, suggest a solution and check that it works.')],
+ [t('Organiser la passation','Arrange handover'),t('Nous vérifions que votre équipe a le code, la documentation et les accès nécessaires pour prendre la suite.','We check that your team has the code, documentation and access needed to take over.')]];
+ return `<section id="suivi-mission" class="cb-section cb-steps-area"><div class="cb-bound cb-split"><div class="cb-intro">${cap(t('Suivi de mission','Ongoing support'))}<h2>${t('Comment ça se passe ?','How does it work?')}</h2><p>${t('Vous fixez les priorités. Nous assurons le management dès le premier jour.','You set priorities. We manage your specialist from day one.')}</p>${link('/#suivi',t('Ce que B&M prend en charge','What B&M handles'),'text','right')}</div>
  <ol id="demarrage">${list.map(([title,copy],i)=>`<li><small>0${i+1}</small><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}</ol></div></section>`;
 }
 const wrap=body=>`<div class="cb">${body}</div>`;
 function closeHome(){
  return `<section class="cb-get home-close"><div class="cb-bound">
  <div>${cap(t('Premier échange','Get in touch'))}
- <h2>${t('Que voulez-vous','What do you need')}<br>${t('livrer en premier ?','to deliver first?')}</h2>
- <p>${t('Décrivez le travail en attente et votre échéance. Lors du premier échange, nous précisons avec vous le profil, son autonomie et le budget à prévoir.','Tell us what needs doing and when. On our first call, we discuss the skills you need, the level of independence and the budget.')}</p>
+ <h2>${t('De qui avez-vous','Who do')}<br>${t('besoin ?','you need?')}</h2>
+ <p>${t('Dites-nous qui vous recherchez et quand vous souhaitez démarrer. Nous vous aiderons à préciser le profil et le budget.','Tell us who you’re looking for and when you want to start. We’ll help you define the role and budget.')}</p>
  <div class="cb-actions">${link('/contact/',t('Décrire mon besoin','Tell us what you need'),'dark')}${channels()}</div></div>
  <div class="closing-art" aria-hidden="true">${glyph(2)}</div>
  </div></section>`
@@ -244,24 +247,23 @@ export function renfortAbout(){return wrap(banner(true)+people()+network()+quest
 
 function people(){
  const people=[
- [t('Votre consultant','Your specialist'),t('Il travaille dans vos outils, participe à vos réunions et vous montre ses livraisons. Il documente ses choix pour que votre équipe puisse reprendre le travail.','They use your tools, join your meetings and show you what they’ve delivered. They document their decisions so your team can take over.')],
- [t('Votre référent B&M','Your B&M lead'),t('Il prépare l’arrivée du consultant avec vous et vérifie les livrables chaque semaine. En cas de difficulté technique, il mobilise la personne qui peut aider le consultant et vérifie que le travail reprend.','Your lead plans onboarding with you. Each week, they check deliverables and flag issues. If the specialist needs technical help, your lead arranges it and checks the issue is resolved.')],
- [t('Vous et votre équipe','You and your team'),t('Vous choisissez la personne, fixez les priorités et validez les livraisons. Vous pouvez aussi nous confier la préparation des priorités et des démonstrations avec l’option de pilotage produit.','You select the specialist, set priorities and approve releases. With optional product leadership, we can also prepare priorities and organise demos for you.')]];
+ [t('Votre développeur','Your developer'),t('Il utilise vos outils, participe à vos réunions et vous présente son travail.','They use your tools, join your meetings and show you their work.')],
+ [t('B&M Digital Consulting','B&M Digital Consulting'),t('Nous encadrons votre développeur et faisons le point avec vous chaque semaine.','We review performance, help resolve issues and check in with you every week.')],
+ [t('Vous et votre équipe','You and your team'),t('Vous choisissez votre développeur, fixez les priorités et validez son travail.','You choose your developer, set priorities and approve the work.')]];
  return `<section class="cb-section bm-people" id="interlocuteurs"><div class="cb-bound cb-split">
   <div class="cb-intro">${cap(t('Notre façon de travailler','How we work'))}
    <h2>${t('Avec qui allez-vous travailler ?','Who will you work with?')}</h2>
-   <p>${t('Chez B&M, nous développons aussi des logiciels. Cette expérience nous sert dès le premier échange. Avant de parler de CV ou de technologies, nous vous demandons…','At B&M we also build software. That experience shapes our first conversation. Before discussing CVs or technology, we ask…')}</p>
-   <blockquote>${t('« Qu’est-ce que votre équipe doit pouvoir faire après la première livraison ? »','“What should your team be able to do after the first delivery?”')}</blockquote>
-   ${link('/#suivi',t('Voir un exemple de suivi','See a sample review'),'text',null)}
+   <p>${t('Nous développons aussi des logiciels. Cette expérience nous aide à sélectionner les bonnes personnes et à les accompagner sur vos projets.','We also build software. That experience helps us choose the right people and support them on your projects.')}</p>
+   ${link('/#suivi',t('Ce que B&M prend en charge','What B&M handles'),'text',null)}
   </div>
   <div class="bm-owners">${people.map(([title,text])=>`<article data-kh-reveal><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
  </div></section>`
 }
 function network(){
  const areas=[
- [t('Dubaï','Dubai'),t('B&M y est basée. Vous convenez avec votre référent des responsabilités et du rythme des échanges pendant la mission.','Our home base. You and your lead agree on responsibilities and how often to meet during the engagement.')],
- ['Europe',t('Nous recherchons les compétences adaptées à votre environnement et vérifions la langue de travail et les contraintes horaires.','We source skills that match your environment and check working language and scheduling requirements.')],
- [t('Afrique du Nord','North Africa'),t('Notre recherche inclut la Tunisie. Nous examinons la façon dont le consultant documente ses choix et collabore à distance.','Our search includes Tunisia. We review how the consultant documents decisions and collaborates remotely.')]];
+ [t('Dubaï','Dubai'),t('Notre cabinet est basé à Dubaï. Nous y organisons le recrutement et le suivi de vos équipes.','Our consultancy is based in Dubai, where we coordinate recruitment and team management.')],
+ ['Europe',t('Nous recherchons des profils qui connaissent vos outils et parlent la langue de votre équipe.','We look for people who know your tools and speak your team’s language.')],
+ [t('Afrique du Nord','North Africa'),t('Nous recrutons notamment en Tunisie, où les horaires de travail sont proches de ceux de la France.','We recruit in Tunisia, where working hours closely match those in France.')]];
  return `<section class="cb-section cb-regions"><div class="cb-bound">
  <div class="cb-title"><h2>${t('Notre réseau, vos horaires.','Our network, your schedule.')}</h2><p>${t('Les horaires de Paris et de Tunis vous donnent deux repères pour organiser les échanges avec un consultant à distance.','Use local times in Paris and Tunis as reference points when scheduling calls with a remote specialist.')}</p></div>
  <div class="cb-locations">${areas.map(([title,copy],i)=>`<div><small>${title}</small><div class="cb-clock"><b>${[t('Dubaï','Dubai'),'Paris','Tunis'][i]}</b><time data-city="${['Asia/Dubai','Europe/Paris','Africa/Tunis'][i]}"></time></div><p>${copy}</p></div>`).join('')}</div></div></section>`
@@ -271,19 +273,19 @@ function interview(slug){
  return ({
   'developpeur-fullstack':{
    stack:'React · TypeScript · Node.js',
-   scope:t('Ajouter un espace client à votre logiciel, de l’écran de connexion aux règles d’accès à chaque dossier.','Add a customer portal to your software, from the sign-in screen to the access rules for each file.'),
+   scope:t('Il développe votre application, de l’interface aux bases de données.','Builds your application, from the screens customers see to the services behind them.'),
    question:t('Comment vérifier qu’un utilisateur ne peut consulter que les dossiers de son entreprise ?','How do you check that users can only see records belonging to their company?'),
    check:t('Le candidat explique où contrôler les droits et comment tester le refus d’accès depuis une autre entreprise.','The candidate explains where to enforce permissions and how to test access from a different company.')
   },
   'data-engineer':{
    stack:'Python · SQL · PostgreSQL',
-   scope:t('Réconcilier les ventes de votre boutique et de votre logiciel de gestion, puis automatiser les contrôles.','Reconcile sales between your store and your management software, then automate the checks.'),
+   scope:t('Il rassemble et vérifie vos données pour fiabiliser vos tableaux de bord.','Brings your data together and checks it so your teams can rely on the numbers.'),
    question:t('Comment relancer un import sans compter deux fois une vente ?','How can we rerun an import without counting a sale twice?'),
    check:t('Le candidat identifie une clé commune aux commandes et explique comment contrôler le total après un second import.','The candidate identifies a common order key and explains how to check the total after a second import.')
   },
   'ingenieur-ia':{
    stack:'Python · PyTorch · RAG',
-   scope:t('Créer un assistant pour votre support et tester ses réponses sur les questions de vos utilisateurs.','Build an assistant for your support team and test its answers to questions your users ask.'),
+   scope:t('Il intègre l’IA à vos outils pour automatiser des tâches comme le tri des demandes.','Uses AI to automate tasks such as sorting customer requests.'),
    question:t('Comment détecter une réponse plausible que les sources ne confirment pas ?','How would you detect a plausible answer that is unsupported by the sources?'),
    check:t('Le candidat propose des questions dont la documentation ne contient pas la réponse et vérifie que l’assistant sait le signaler.','The candidate suggests questions the documents cannot answer and checks whether the assistant flags missing information.')
   }
@@ -291,11 +293,11 @@ function interview(slug){
 }
 function questions(){
  const items=[
-  [t('Que saura-t-on avant de s’engager ?','What will we know before committing?'),t('Nous précisons avec vous le rôle, la disponibilité, les horaires communs, le tarif et la durée envisagée. Vous rencontrez le consultant avant de confirmer la mission.','We discuss the role, availability, overlapping hours, rate and expected duration. You meet the specialist before confirming the engagement.')],
-  [t('Le suivi est-il inclus ?','Is ongoing support included?'),t('Oui. Un référent B&M accompagne le consultant et fait le point avec vous chaque semaine. Le pilotage produit est une option si vous souhaitez aussi nous confier la préparation des priorités, des tests de validation et des démonstrations.','Yes. Your B&M lead supports the specialist and meets with you weekly. Product leadership is optional if you also want us to prepare priorities, acceptance tests and demos.')],
-  [t('Qui fixe les priorités ?','Who sets priorities?'),t('En renfort, votre équipe organise le travail et valide les livraisons. Si vous choisissez le pilotage produit, nous précisons avec vous les décisions déléguées.','When you add a specialist, your team organises work and approves releases. For product leadership, we agree which decisions you delegate.')],
+  [t('Puis-je choisir mon développeur ?','Can I choose my developer?'),t('Oui. Vous rencontrez les candidats et connaissez le tarif, les horaires et la date de démarrage avant de choisir.','Yes. You meet the candidates and agree on the rate, hours and start date before you choose.')],
+  [t('Le suivi est-il inclus ?','Is ongoing support included?'),t('Oui. B&M encadre votre développeur et fait le point avec vous chaque semaine. Vous pouvez aussi nous confier le pilotage du projet en option.','Yes. We manage your developer and meet with you each week. We can also manage your project as an optional service.')],
+  [t('Qui fixe les priorités ?','Who sets priorities?'),t('Vous choisissez ce que votre équipe développe et dans quel ordre. Si vous nous confiez le projet, nous préparons le planning avec vous.','You decide what your team builds and in what order. If we manage the project, we plan it with you.')],
   [t('Quand la mission peut-elle commencer ?','When can a specialist start?'),t('Nous confirmons une date avec vous après avoir vérifié la disponibilité du profil et les conditions de démarrage.','We confirm a date after checking the consultant’s availability and onboarding requirements.')],
-  [t('Que se passe-t-il si la collaboration se complique ?','What if collaboration becomes difficult?'),t('Le référent échange séparément avec vous et le consultant. Ensemble, vous convenez des ajustements et du prochain point pour en vérifier les effets.','The lead speaks separately with you and the consultant. Together you agree on adjustments and a date to review whether they helped.')],
+  [t('Que se passe-t-il si la collaboration se complique ?','What if collaboration becomes difficult?'),t('Vous nous en parlez directement. Nous échangeons avec le développeur et convenons avec vous de ce qui doit changer.','Talk to us directly. We speak with the developer and agree with you on what needs to change.')],
   [t('Peut-on associer plusieurs profils ?','Can we combine roles?'),t('Oui. Un data engineer peut préparer vos données pendant qu’un développeur full stack construit l’application. Un ingénieur IA intervient si votre projet le nécessite.','Yes. A data engineer can prepare your data while a full-stack developer builds the application. An AI engineer can join if the project calls for it.')]
  ];
  return `<section class="cb-section cb-faq"><div class="cb-split cb-bound"><h2>${t('Vos questions','Your questions')}<br><em>${t('avant de démarrer.','before starting.')}</em></h2><div>${items.map(([q,a])=>`<details><summary>${q}${g.plus}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;

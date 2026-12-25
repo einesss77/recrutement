@@ -1,7 +1,6 @@
 (()=>{
   const all = q => Array.from(document.querySelectorAll(q));
   const one = q => document.querySelector(q);
-  one('[data-print]')?.addEventListener('click',()=>window.print());
   function findProfile(){
     const row=document.getElementById(location.hash.slice(1));
     if(row?.matches('.cb-roledata details'))row.open=true;
